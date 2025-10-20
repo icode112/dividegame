@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Divide Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      text-align: center;
+      padding-top: 50px;
+    }
+    .game-box {
+      background: white;
+      display: inline-block;
+      padding: 20px 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input {
+      padding: 5px;
+      font-size: 16px;
+      width: 100px;
+      text-align: center;
+    }
+    button {
+      margin-top: 10px;
+      padding: 5px 15px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-box">
+    <h1>Divide Game</h1>
+    <p id="question">Loading...</p>
+    <input type="number" id="answer" placeholder="Your answer">
+    <br>
+    <button onclick="checkAnswer()">Submit</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    let r = 0;
+    let rII = 0;
+
+    function newQuestion() {
+      r = Math.floor(Math.random() * 999999999) + 1;
+      rII = Math.floor(Math.random() * 999999999) + 1;
+      document.getElementById('question').innerText = `${r} ÷ ${rII} = ?`;
+      document.getElementById('answer').value = "";
+      document.getElementById('result').innerText = "";
+    }
+
+    function checkAnswer() {
+      const ans = parseFloat(document.getElementById('answer').value);
+      const correct = r / rII;
+      if (Math.abs(ans - correct) < 0.000001) {
+        document.getElementById('result').innerText = "✅ Correct!!!";
+        document.getElementById('result').style.color = "green";
+      } else {
+        document.getElementById('result').innerText = `❌ Incorrect! Correct answer: ${correct}`;
+        document.getElementById('result').style.color = "red";
+      }
+      setTimeout(newQuestion, 2000);
+    }
+
+    newQuestion();
+  </script>
+</body>
+</html>
